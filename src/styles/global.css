@@ -180,7 +180,7 @@ body {
 
 .recognition-section {
   padding: 80px 0;
-  background: var(--surface);
+  border-top: 1px solid var(--border);
   text-align: center;
 }
 
