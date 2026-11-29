@@ -17,8 +17,8 @@ const criteria = [
           <div>
             <h1 class="hero-title">A low-cost rover that measures how much trash is on a beach</h1>
             <p class="hero-subtitle">
-              DuneBroom drives a stretch of shoreline in lanes while a downward-facing camera and an
-              onboard detection model count litter as small as 5&nbsp;mm. When the survey ends, it reports
+              DuneBroom drives a stretch of shoreline in lanes, photographing the sand with a downward-facing
+              camera, and a detection model counts litter as small as 5&nbsp;mm. When the survey ends, it reports
               trash density in items per square meter, consistently enough to show whether a beach is
               getting cleaner.
             </p>
@@ -108,8 +108,8 @@ const criteria = [
                   Small-debris detection
                 </h4>
                 <p class="text-sm text-muted leading-relaxed mb-0">
-                  A YOLOv8 model fine-tuned on shoreline images separates litter from shells, rocks and
-                  seaweed, down to 5&nbsp;mm.
+                  Open-vocabulary detection models are being tested on beach photos to separate litter
+                  from shells, rocks and seaweed, down to 5&nbsp;mm.
                 </p>
               </div>
               <div class="bg-surface p-5 rounded-xl border border-border">
@@ -117,17 +117,17 @@ const criteria = [
                   Each item counted once
                 </h4>
                 <p class="text-sm text-muted leading-relaxed mb-0">
-                  Phase-correlation ground tracking and lane bands prevent double counting between
+                  Image-based ground tracking and lane bands prevent double counting between
                   overlapping images and neighboring lanes.
                 </p>
               </div>
               <div class="bg-surface p-5 rounded-xl border border-border">
                 <h4 class="text-base font-medium text-foreground mb-2 mt-0">
-                  Fully onboard
+                  No internet needed
                 </h4>
                 <p class="text-sm text-muted leading-relaxed mb-0">
-                  Capture, detection, counting and density calculation all run on a Raspberry Pi 5, with no
-                  internet connection or external computer.
+                  The rover drives and records first, then a Raspberry Pi 5 runs detection, counting and
+                  the density calculation on the saved survey, with no internet connection.
                 </p>
               </div>
             </div>

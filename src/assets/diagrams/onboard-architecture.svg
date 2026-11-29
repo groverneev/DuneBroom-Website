@@ -1,17 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1919 958" font-family="'DejaVu Sans', Verdana, 'Bitstream Vera Sans', sans-serif" font-size="30.6" text-anchor="middle" class="dg-f-ink">
 <rect x="533" y="103" width="716" height="750" rx="10" stroke-width="4" class="dg-f-pi-f dg-s-green-s">
 </rect>
-<text x="891" y="153" font-size="33.7" font-weight="bold" textLength="490.2" lengthAdjust="spacingAndGlyphs" class="dg-f-pi-title">Raspberry Pi 5 (on board)</text>
+<text x="891" y="153" font-size="33.7" font-weight="bold" class="dg-f-pi-title">Raspberry Pi 5 (on board)</text>
 <rect x="585" y="182" width="612" height="100" rx="4" stroke-width="3.6" class="dg-f-green-f dg-s-green-s">
 </rect>
-<text x="891" y="241" font-size="27.5" textLength="341.8" lengthAdjust="spacingAndGlyphs">Image capture (OpenCV)</text>
+<text x="891" y="225" font-size="27.5">During the drive: lane planning,</text>
+<text x="891" y="258" font-size="27.5">frame capture + odometry</text>
 <rect x="585" y="315" width="612" height="100" rx="4" stroke-width="3.6" class="dg-f-green-f dg-s-green-s">
 </rect>
 <text x="891" y="357" font-size="27.5" textLength="371" lengthAdjust="spacingAndGlyphs">Ground-shift measurement</text>
-<text x="891" y="391" font-size="27.5" textLength="260.7" lengthAdjust="spacingAndGlyphs">(phase correlation)</text>
+<text x="891" y="391" font-size="27.5">(phase correlation)</text>
 <rect x="585" y="449" width="612" height="100" rx="4" stroke-width="3.6" class="dg-f-green-f dg-s-green-s">
 </rect>
-<text x="891" y="508" font-size="27.5" textLength="364.3" lengthAdjust="spacingAndGlyphs">Debris detection (YOLOv8)</text>
+<text x="891" y="491" font-size="27.5">Debris detection</text>
+<text x="891" y="524" font-size="27.5">(open-vocabulary model)</text>
 <rect x="585" y="583" width="612" height="100" rx="4" stroke-width="3.6" class="dg-f-green-f dg-s-green-s">
 </rect>
 <text x="891" y="625" font-size="27.5" textLength="251.7" lengthAdjust="spacingAndGlyphs">Duplicate removal</text>
@@ -43,7 +45,7 @@
 <rect x="1437" y="217" width="408" height="179" rx="4" stroke-width="3.6" class="dg-f-blue-f dg-s-blue-s">
 </rect>
 <text x="1641.5" y="299" textLength="118.4" lengthAdjust="spacingAndGlyphs">Arduino</text>
-<text x="1641.5" y="333" textLength="231.5" lengthAdjust="spacingAndGlyphs">(motor control)</text>
+<text x="1641.5" y="333">(motors + safety)</text>
 <rect x="56" y="454" width="340" height="154" rx="4" stroke-width="3.6" class="dg-f-coral-f dg-s-coral-s">
 </rect>
 <text x="226.5" y="508" font-size="27.5" textLength="205.8" lengthAdjust="spacingAndGlyphs">Survey results:</text>
@@ -51,14 +53,16 @@
 <text x="226.5" y="573" font-size="27.5" textLength="199.7" lengthAdjust="spacingAndGlyphs">detection map</text>
 <rect x="56" y="642" width="340" height="162" rx="4" stroke-width="3.6" class="dg-f-amber-f dg-s-amber-s">
 </rect>
-<text x="226.5" y="731.5" textLength="195.7" lengthAdjust="spacingAndGlyphs">Battery pack</text>
+<text x="226.5" y="714" >Pi battery</text>
+<text x="226.5" y="748">(UPS HAT)</text>
 <rect x="1437" y="495" width="408" height="146" rx="4" stroke-width="3.6" class="dg-f-gray-f dg-s-gray-s">
 </rect>
-<text x="1641.5" y="577" textLength="188.2" lengthAdjust="spacingAndGlyphs">Motor driver</text>
+<text x="1641.5" y="560">Motor driver</text>
+<text x="1641.5" y="594">(own 11.1 V pack)</text>
 <rect x="1437" y="716" width="408" height="145" rx="4" stroke-width="3.6" class="dg-f-gray-f dg-s-gray-s">
 </rect>
 <text x="1641.5" y="780" textLength="162.4" lengthAdjust="spacingAndGlyphs">DC motors</text>
-<text x="1641.5" y="814" textLength="294" lengthAdjust="spacingAndGlyphs">(left + right tracks)</text>
+<text x="1641.5" y="814">(encoders to Arduino)</text>
 <path d="M402 305L560.3 242.6" stroke-width="3.6" stroke-linecap="round" class="dg-s-line">
 </path>
 <path d="M563 252.3L577 236L555.7 233.7Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-line dg-s-line">
@@ -88,4 +92,6 @@
 <path d="M508 715L524.5 723.5L508 732Z" class="dg-f-amber-s">
 </path>
 <text x="465.5" y="730" font-size="25.9" textLength="78.3" lengthAdjust="spacingAndGlyphs" class="dg-f-muted">Power</text>
+<text x="1700" y="447" font-size="25.9" text-anchor="start" class="dg-f-muted">I2C</text>
+<text x="1060" y="306" font-size="22" font-style="italic" class="dg-f-muted">after the drive</text>
 </svg>

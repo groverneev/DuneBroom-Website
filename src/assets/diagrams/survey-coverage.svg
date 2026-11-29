@@ -4,18 +4,20 @@
 <rect x="729" y="74" width="706" height="988" rx="14" stroke-width="2.5" class="dg-f-panel dg-s-panel-border"/>
 <path d="M730.5 150.5V88a12.5 12.5 0 0 1 12.5-12.5h680a12.5 12.5 0 0 1 12.5 12.5V150.5Z" class="dg-f-panel-head"/>
 <text x="38" y="120" lengthAdjust="spacingAndGlyphs" textLength="42" font-size="40" font-weight="bold">(a)</text>
-<text x="107" y="126" lengthAdjust="spacingAndGlyphs" textLength="550" font-size="32" font-weight="bold">Survey pattern for a 3 m × 3 m test plot</text>
+<text x="107" y="126" lengthAdjust="spacingAndGlyphs" font-size="32" font-weight="bold">Survey pattern for a 3 m × 3 m test plot</text>
 <text x="754" y="124" lengthAdjust="spacingAndGlyphs" textLength="46" font-size="40" font-weight="bold">(b)</text>
 <text x="820" y="124" lengthAdjust="spacingAndGlyphs" textLength="606" font-size="28.5" font-weight="bold">Counting only new ground prevents double counting</text>
 <rect x="107.5" y="297.5" width="497" height="472" stroke-width="4.5" class="dg-f-plot dg-s-ink"/>
 <g stroke-width="1.5" stroke-dasharray="3 2" class="dg-s-divider">
-<path d="M168.5 300V767"/>
-<path d="M229.5 300V767"/>
-<path d="M291 300V767"/>
-<path d="M352.5 300V767"/>
-<path d="M414.5 300V767"/>
-<path d="M475.5 300V767"/>
-<path d="M537.5 300V767"/>
+<path d="M157.2 300V767"/>
+<path d="M206.9 300V767"/>
+<path d="M256.6 300V767"/>
+<path d="M306.3 300V767"/>
+<path d="M356.0 300V767"/>
+<path d="M405.7 300V767"/>
+<path d="M455.4 300V767"/>
+<path d="M505.1 300V767"/>
+<path d="M554.8 300V767"/>
 </g>
 <g fill="#fc560f" stroke="#c2360a" stroke-width="1">
 <circle cx="451" cy="349" r="5.8"/>
@@ -41,28 +43,37 @@
 <circle cx="432" cy="728.5" r="5.8"/>
 <circle cx="261.5" cy="742" r="5.8"/>
 </g>
-<path d="M138.5 747L138.5 342" stroke-width="4" stroke-linecap="butt" class="dg-s-lane"/>
-<path d="M147.5 343L138.5 325L129.5 343Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
-<path d="M198.5 747L198.5 342" stroke-width="4" stroke-linecap="butt" class="dg-s-lane"/>
-<path d="M207.5 343L198.5 325L189.5 343Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
-<path d="M260.5 747L260.5 342" stroke-width="4" stroke-linecap="butt" class="dg-s-lane"/>
-<path d="M269.5 343L260.5 325L251.5 343Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
-<path d="M321.5 747L321.5 342" stroke-width="4" stroke-linecap="butt" class="dg-s-lane"/>
-<path d="M330.5 343L321.5 325L312.5 343Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
-<path d="M384 747L384 342" stroke-width="4" stroke-linecap="butt" class="dg-s-lane"/>
-<path d="M393 343L384 325L375 343Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
-<path d="M445 747L445 342" stroke-width="4" stroke-linecap="butt" class="dg-s-lane"/>
-<path d="M454 343L445 325L436 343Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
-<path d="M506 747L506 342" stroke-width="4" stroke-linecap="butt" class="dg-s-lane"/>
-<path d="M515 343L506 325L497 343Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
-<path d="M569 747L569 342" stroke-width="4" stroke-linecap="butt" class="dg-s-lane"/>
-<path d="M578 343L569 325L560 343Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
-<path d="M138.5 295V245H53V802.5H198.5V790" fill="none" stroke-width="3" stroke-dasharray="11 7" class="dg-s-gray-line"/>
-<path d="M190.5 790H206.5L198.5 772Z" class="dg-f-gray-line"/>
-<g font-size="25.5" font-weight="bold" class="dg-f-muted2">
-<text x="139" y="192" lengthAdjust="spacingAndGlyphs" textLength="131" text-anchor="middle">Return path</text>
-<text x="139" y="220" lengthAdjust="spacingAndGlyphs" textLength="175" text-anchor="middle">outside the plot</text>
-</g>
+<path d="M132.3 745L132.3 352" stroke-width="4" class="dg-s-lane"/>
+<path d="M141.3 353L132.3 335L123.3 353Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
+<path d="M132.3 335V315H182.1V335" fill="none" stroke-width="3" stroke-dasharray="8 6" class="dg-s-gray-line"/>
+<path d="M182.1 335L182.1 728" stroke-width="4" class="dg-s-lane"/>
+<path d="M191.1 727L182.1 745L173.1 727Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
+<path d="M182.1 745V765H231.8V745" fill="none" stroke-width="3" stroke-dasharray="8 6" class="dg-s-gray-line"/>
+<path d="M231.8 745L231.8 352" stroke-width="4" class="dg-s-lane"/>
+<path d="M240.8 353L231.8 335L222.8 353Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
+<path d="M231.8 335V315H281.4V335" fill="none" stroke-width="3" stroke-dasharray="8 6" class="dg-s-gray-line"/>
+<path d="M281.5 335L281.5 728" stroke-width="4" class="dg-s-lane"/>
+<path d="M290.5 727L281.5 745L272.5 727Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
+<path d="M281.5 745V765H331.2V745" fill="none" stroke-width="3" stroke-dasharray="8 6" class="dg-s-gray-line"/>
+<path d="M331.1 745L331.1 352" stroke-width="4" class="dg-s-lane"/>
+<path d="M340.1 353L331.1 335L322.1 353Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
+<path d="M331.1 335V315H380.8V335" fill="none" stroke-width="3" stroke-dasharray="8 6" class="dg-s-gray-line"/>
+<path d="M380.9 335L380.9 728" stroke-width="4" class="dg-s-lane"/>
+<path d="M389.9 727L380.9 745L371.9 727Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
+<path d="M380.9 745V765H430.6V745" fill="none" stroke-width="3" stroke-dasharray="8 6" class="dg-s-gray-line"/>
+<path d="M430.6 745L430.6 352" stroke-width="4" class="dg-s-lane"/>
+<path d="M439.6 353L430.6 335L421.6 353Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
+<path d="M430.6 335V315H480.2V335" fill="none" stroke-width="3" stroke-dasharray="8 6" class="dg-s-gray-line"/>
+<path d="M480.2 335L480.2 728" stroke-width="4" class="dg-s-lane"/>
+<path d="M489.2 727L480.2 745L471.2 727Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
+<path d="M480.2 745V765H530.0V745" fill="none" stroke-width="3" stroke-dasharray="8 6" class="dg-s-gray-line"/>
+<path d="M530.0 745L530.0 352" stroke-width="4" class="dg-s-lane"/>
+<path d="M539.0 353L530.0 335L521.0 353Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
+<path d="M530.0 335V315H579.7V335" fill="none" stroke-width="3" stroke-dasharray="8 6" class="dg-s-gray-line"/>
+<path d="M579.7 335L579.7 728" stroke-width="4" class="dg-s-lane"/>
+<path d="M588.7 727L579.7 745L570.7 727Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
+<circle cx="132.3" cy="752" r="9" class="dg-f-ink"/>
+<text x="60" y="761" font-size="25.5" font-weight="bold" text-anchor="middle" class="dg-f-muted2">Start</text>
 <g fill="none" stroke-width="2.5" stroke-linejoin="round" class="dg-s-ink">
 <path d="M637.5 301V516M637.5 564V770M632 309.5L637.5 300L643 309.5M632 761.5L637.5 771L643 761.5"/>
 <path d="M107 828H603M115.5 822.5L106 828L115.5 833.5M594.5 822.5L604 828L594.5 833.5"/>
@@ -73,16 +84,15 @@
 <path d="M67 920L59 902L51 920Z" stroke-width="1.5" stroke-linejoin="round" class="dg-f-lane dg-s-lane"/>
 <text x="84" y="927" lengthAdjust="spacingAndGlyphs" textLength="107">Survey lane</text>
 <text x="84" y="954" lengthAdjust="spacingAndGlyphs" textLength="176">(direction of travel)</text>
-<path d="M290 925H338" stroke-width="3" stroke-dasharray="11 7" class="dg-s-gray-line"/>
-<path d="M339 917V933L355 925Z" class="dg-f-gray-line"/>
-<text x="372" y="927" lengthAdjust="spacingAndGlyphs" textLength="107">Return path</text>
-<text x="371" y="954" lengthAdjust="spacingAndGlyphs" textLength="146">outside the plot</text>
+<path d="M290 935V915H350V935" fill="none" stroke-width="3" stroke-dasharray="8 6" class="dg-s-gray-line"/>
+<text x="372" y="927">Turn into</text>
+<text x="371" y="954">next lane</text>
 <circle cx="554" cy="920" r="8" fill="#fc560f" stroke="#c2360a" stroke-width="1"/>
 <text x="581" y="927" lengthAdjust="spacingAndGlyphs" textLength="105">Debris item</text>
 <text x="581" y="954" lengthAdjust="spacingAndGlyphs" textLength="100">(e.g., litter)</text>
-<text x="365" y="1007" lengthAdjust="spacingAndGlyphs" textLength="445" text-anchor="middle" class="dg-f-lane">Parallel lanes, all driven in the same direction</text>
+<text x="365" y="1007" text-anchor="middle" class="dg-f-lane">Serpentine lanes, 20% overlap between neighbors</text>
 <g class="dg-f-note">
-<text x="1105.5" y="191" lengthAdjust="spacingAndGlyphs" textLength="390" text-anchor="middle">Item at 45 cm appears in all 3 images</text>
+<text x="1105.5" y="191" text-anchor="middle">Item at 18 cm appears in all 3 images</text>
 <text x="1109.5" y="221" lengthAdjust="spacingAndGlyphs" textLength="310" text-anchor="middle">but is counted once (Image 1)</text>
 </g>
 <rect x="768.5" y="297.5" width="345" height="87.5" stroke-width="3" class="dg-f-bar-green-f dg-s-bar-green-s"/>
@@ -108,17 +118,17 @@
 <circle cx="1079" cy="766" r="13" fill="#fb560c"/>
 <g font-size="22.5" text-anchor="middle">
 <text x="768.5" y="810" lengthAdjust="spacingAndGlyphs" textLength="9">0</text>
-<text x="906.5" y="810" lengthAdjust="spacingAndGlyphs" textLength="23">20</text>
-<text x="1044.5" y="810" lengthAdjust="spacingAndGlyphs" textLength="23">40</text>
-<text x="1113.5" y="810" lengthAdjust="spacingAndGlyphs" textLength="23">50</text>
-<text x="1251.5" y="810" lengthAdjust="spacingAndGlyphs" textLength="23">70</text>
-<text x="1389.5" y="810" lengthAdjust="spacingAndGlyphs" textLength="23">90</text>
+<text x="906.5" y="810" lengthAdjust="spacingAndGlyphs" >8</text>
+<text x="1044.5" y="810" lengthAdjust="spacingAndGlyphs" >16</text>
+<text x="1113.5" y="810" lengthAdjust="spacingAndGlyphs" >20</text>
+<text x="1251.5" y="810" lengthAdjust="spacingAndGlyphs" >28</text>
+<text x="1389.5" y="810" lengthAdjust="spacingAndGlyphs" >36</text>
 </g>
-<text x="1076" y="850" lengthAdjust="spacingAndGlyphs" textLength="268" text-anchor="middle" font-size="26.5">Position along track (cm)</text>
+<text x="1076" y="850" text-anchor="middle" font-size="26.5">Position along track (cm)</text>
 <rect x="782" y="906" width="47" height="39" stroke-width="3" class="dg-f-bar-green-f dg-s-bar-green-s"/>
 <rect x="1115" y="906" width="47" height="39" stroke-width="2.5" class="dg-f-bar-gray-f dg-s-bar-gray-s"/>
 <text x="848" y="932" lengthAdjust="spacingAndGlyphs" textLength="215">Counted (new ground)</text>
 <text x="1178" y="932" lengthAdjust="spacingAndGlyphs" textLength="219">Already seen (ignored)</text>
 <circle cx="804.5" cy="987.5" r="18" fill="#fc560f" stroke="#3a2a22" stroke-width="1.5"/>
-<text x="849" y="997" lengthAdjust="spacingAndGlyphs" textLength="325">Debris item (45 cm, counted once)</text>
+<text x="849" y="997" lengthAdjust="spacingAndGlyphs" >Debris item (18 cm, counted once)</text>
 </svg>
