@@ -1,4 +1,4 @@
-# DuneBroom — AI Vision Rover for Measuring Shoreline Trash
+# DuneBroom: A Rover for Measuring Shoreline Trash
 
 The source for [dunebroom.com](https://dunebroom.com), a student-led robotics project: a low-cost rover that uses onboard AI vision to measure shoreline trash density (items/m²).
 
