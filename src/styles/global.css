@@ -53,14 +53,12 @@ body {
   padding: 0;
 }
 
-/* Signature: measurements and counts set like notes beside a prototype */
 .figure {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
 }
 
-/* Hero: text beside the real robot */
 .hero-section {
   min-height: calc(100svh - 64px);
   display: flex;
@@ -276,7 +274,6 @@ main { flex: 1; }
 .diagram { margin: 0 0 40px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
 .diagram figcaption { margin-top: 12px; color: var(--muted); font-size: 13px; text-align: center; }
 
-/* Diagram palette: light values are the original artwork colors; dark values keep the same hues readable on the dark surface. */
 .diagram svg {
   fill: var(--dg-ink);
   --dg-amber-f: #faeeda;
