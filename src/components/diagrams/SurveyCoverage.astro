@@ -1,0 +1,142 @@
+---
+const f = (n: number) => Math.round(n * 10) / 10;
+
+// Panel a: a 3 m plot at 100 units per meter, 10 lanes whose camera bands overlap by 20%.
+const P = 300, x0 = 46, y0 = 34, y1 = y0 + P, lanes = 10;
+const pitch = P / (lanes - 1 + 1.25), band = 1.25 * pitch, r = pitch / 2, ym = (y0 + y1) / 2;
+const lane = Array.from({ length: lanes }, (_, i) => ({ x: x0 + i * pitch, cx: x0 + i * pitch + band / 2, up: i % 2 === 0 }));
+let path = `M${f(lane[0].cx)} ${y1 + 12}`;
+lane.forEach((l, i) => {
+  const end = l.up ? y0 : y1;
+  const next = lane[i + 1];
+  path += ` L${f(l.cx)} ${end}`;
+  path += next ? ` A${f(r)} ${f(r)} 0 0 ${l.up ? 1 : 0} ${f(next.cx)} ${end}` : ` L${f(l.cx)} ${y1 + 12}`;
+});
+const debris = [
+  [451, 349], [124.5, 390], [327, 352], [456.5, 367], [415.5, 380], [302.5, 411], [364.5, 439.5], [293.5, 503],
+  [469.5, 506.5], [235.5, 531], [503, 556.5], [580.5, 556.5], [519.5, 561.5], [566, 575.5], [409.5, 631.5],
+  [243.5, 659.5], [185, 668.5], [418.5, 692], [525, 711.5], [411.5, 728.5], [432, 728.5], [261.5, 742],
+].map(([x, y]) => [f(x0 + ((x - 107.5) / 497) * P), f(y0 + ((y - 297.5) / 472) * P)]);
+
+// Panel b: three images 20 cm long, each starting 8 cm after the last.
+const cm = (v: number) => f(100 + v * (280 / 36));
+const images = [
+  { seen: [0, 0], fresh: [0, 20] },
+  { seen: [8, 20], fresh: [20, 28] },
+  { seen: [16, 28], fresh: [28, 36] },
+].map((img, i) => ({ ...img, top: 56 + i * 80 }));
+const ticks = [0, 8, 16, 20, 28, 36];
+const item = cm(18);
+---
+<div class="cv">
+  <section class="cv-panel" aria-labelledby="cv-a">
+    <p class="cv-title" id="cv-a"><span class="cv-tag">a</span>Serpentine lanes<span class="cv-sub">3 m × 3 m plot, 10 lanes</span></p>
+    <svg class="dg-svg" viewBox="0 0 400 392" role="img" aria-label="Ten serpentine lanes across a 3 m by 3 m plot, each driven in the opposite direction to the last. Each lane's camera band overlaps its neighbors by 20%. Debris items are scattered across the plot.">
+      <rect x={x0} y={y0} width={P} height={P} class="sand" />
+      {lane.map((l) => <rect x={f(l.x)} y={y0} width={f(band)} height={P} class="band" />)}
+      <rect x={x0} y={y0} width={P} height={P} class="plot" />
+      <path d={path} class="lane" />
+      {lane.map((l) => <path d={l.up ? `M${f(l.cx - 5)} ${ym + 4}L${f(l.cx)} ${ym - 4}L${f(l.cx + 5)} ${ym + 4}` : `M${f(l.cx - 5)} ${ym - 4}L${f(l.cx)} ${ym + 4}L${f(l.cx + 5)} ${ym - 4}`} class="chev" />)}
+      {debris.map(([x, y]) => <circle cx={x} cy={y} r="3.6" class="debris" />)}
+      <circle cx={f(lane[0].cx)} cy={y1 + 12} r="4.5" class="ink" />
+      <text x={f(lane[0].cx - 10)} y={y1 + 16.5} text-anchor="end" class="small">Start</text>
+      <g class="dim">
+        <path d={`M362 ${y0}V${y1}M357 ${y0}H367M357 ${y1}H367`} />
+        <path d={`M${x0} 368H${x0 + P}M${x0} 363V373M${x0 + P} 363V373`} />
+      </g>
+      <text x="372" y={ym + 5} class="label">3 m</text>
+      <text x={x0 + P / 2} y="389" text-anchor="middle" class="label">3 m</text>
+    </svg>
+    <ul class="cv-legend">
+      <li><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6H21" class="lane" /><path d="M9 2L14 6L9 10" class="chev" /></svg>Lane, direction of travel</li>
+      <li><span class="sw sw-band"></span>Camera band (overlap darker)</li>
+      <li><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" class="debris" /></svg>Debris item</li>
+    </ul>
+  </section>
+
+  <section class="cv-panel" aria-labelledby="cv-b">
+    <p class="cv-title" id="cv-b"><span class="cv-tag">b</span>Counting only new ground<span class="cv-sub">Three consecutive images along a lane</span></p>
+    <svg class="dg-svg" viewBox="0 0 400 392" role="img" aria-label="Three overlapping images about 20 cm long along the track, starting at 0, 8 and 16 cm. Only the new-ground part of each image is counted, so an item at 18 cm that appears in all three images is counted once, in image 1.">
+      <defs>
+        {images.map((img, i) => <clipPath id={`cv-clip-${i}`}><rect x={cm(img.seen[0] || img.fresh[0])} y={img.top} width={f(cm(img.fresh[1]) - cm(img.seen[0] || img.fresh[0]))} height="44" rx="5" /></clipPath>)}
+      </defs>
+      <path d={`M${item} 38V300`} class="item-line" />
+      <text x={item} y="27" text-anchor="middle" class="note">Item at 18 cm</text>
+      {images.map((img, i) => {
+        const start = cm(img.seen[0] || img.fresh[0]);
+        const end = cm(img.fresh[1]);
+        return (
+          <g>
+            <text x="0" y={img.top + 27} class="label">Image {i + 1}</text>
+            <g clip-path={`url(#cv-clip-${i})`}>
+              {img.seen[1] > img.seen[0] && <rect x={cm(img.seen[0])} y={img.top} width={f(cm(img.seen[1]) - cm(img.seen[0]))} height="44" class="seen" />}
+              <rect x={cm(img.fresh[0])} y={img.top} width={f(cm(img.fresh[1]) - cm(img.fresh[0]))} height="44" class="fresh" />
+            </g>
+            {img.seen[1] > img.seen[0] && <path d={`M${cm(img.fresh[0])} ${img.top}v44`} class="split" />}
+            <rect x={start} y={img.top} width={f(end - start)} height="44" rx="5" class="frame" />
+            <circle cx={item} cy={img.top + 22} r="6" class={i === 0 ? 'debris hit' : 'debris ghost'} />
+          </g>
+        );
+      })}
+      <text x={f(cm(20) + 12)} y={images[0].top + 27} class="small strong">Counted here, once</text>
+      <path d={`M${cm(0)} 300H${cm(36)}`} class="axis" />
+      {ticks.map((t) => (
+        <g>
+          <path d={`M${cm(t)} 295v10`} class="axis" />
+          <text x={cm(t)} y="324" text-anchor="middle" class="small num">{t}</text>
+        </g>
+      ))}
+      <text x={cm(18)} y="356" text-anchor="middle" class="label">Position along track (cm)</text>
+    </svg>
+    <ul class="cv-legend">
+      <li><span class="sw sw-fresh"></span>New ground (counted)</li>
+      <li><span class="sw sw-seen"></span>Already seen (ignored)</li>
+    </ul>
+  </section>
+</div>
+
+<style>
+  .cv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .cv-panel { padding: 16px 16px 14px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; }
+  .cv-title { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; margin: 0 0 16px; color: var(--foreground); font-size: 15px; font-weight: 500; line-height: 1.4; }
+  .cv-tag { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 12px; font-weight: 600; align-self: center; }
+  .cv-sub { flex-basis: 100%; padding-left: 28px; color: var(--muted); font-size: 13px; font-weight: 400; }
+  .cv-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--border); list-style: none; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+  .cv-legend li { display: flex; align-items: center; gap: 7px; }
+  .cv-legend svg { width: 22px; height: 12px; overflow: visible; }
+  .cv-legend svg[viewBox='0 0 12 12'] { width: 12px; }
+  .sw { width: 18px; height: 12px; border-radius: 3px; }
+  .sw-band { background: color-mix(in srgb, var(--accent) 16%, var(--dg-sand)); }
+  .sw-fresh { background: var(--dg-accent-fill); border: 1px solid var(--dg-accent-edge); }
+  .sw-seen { background: var(--dg-seen); border: 1px solid var(--dg-edge); }
+
+  .sand { fill: var(--dg-sand); }
+  .band { fill: var(--accent); fill-opacity: 0.09; }
+  .plot { fill: none; stroke: var(--foreground); stroke-width: 1.5; }
+  .lane { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+  .chev { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .debris { fill: var(--dg-debris); }
+  .debris.hit { stroke: var(--card-bg); stroke-width: 2; }
+  .debris.ghost { fill-opacity: 0.4; }
+  .ink { fill: var(--foreground); }
+  .dim { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+  .label { fill: var(--foreground); font-size: 14px; font-weight: 500; }
+  .small { fill: var(--muted); font-size: 13px; }
+  .strong { fill: var(--foreground); font-weight: 500; }
+  .num { font-variant-numeric: tabular-nums; }
+  .note { fill: var(--dg-debris); font-size: 13px; font-weight: 600; }
+  .item-line { stroke: var(--dg-debris); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .seen { fill: var(--dg-seen); }
+  .fresh { fill: var(--dg-accent-fill); }
+  .split { stroke: var(--dg-line); stroke-width: 1; }
+  .frame { fill: none; stroke: var(--dg-line); stroke-width: 1.2; }
+  .axis { fill: none; stroke: var(--foreground); stroke-width: 1.2; }
+
+  @media (max-width: 767px) {
+    .cv { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 479px) {
+    .label { font-size: 17px; }
+    .small, .note { font-size: 16px; }
+  }
+</style>

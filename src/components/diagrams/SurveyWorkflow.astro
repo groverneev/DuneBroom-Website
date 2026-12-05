@@ -1,0 +1,69 @@
+---
+import RepeatIcon from './RepeatIcon.astro';
+const analysis = [
+  ['Measure ground shift between frames', 'Fourier-Mellin + phase correlation'],
+  ['Detect debris in each frame', 'Open-vocabulary model, e.g. YOLOE'],
+  ['Count detections in the new-ground strip', 'Inside the lane band; strip added to area'],
+  ['Calculate density', 'Unique items ÷ surveyed area (items/m²)'],
+];
+---
+<div class="wf">
+  <section class="wf-phase" aria-labelledby="wf-drive">
+    <div class="wf-head">
+      <span class="wf-num" aria-hidden="true">1</span>
+      <p id="wf-drive">During the drive<span>Capture photos and odometry only</span></p>
+    </div>
+    <ol class="dg-chain">
+      <li class="dg-node">Load calibration<span>Footprint 37 × 21 cm, mm per pixel</span></li>
+      <li class="dg-node">Plan serpentine lanes<span>20% overlap between neighbors</span></li>
+      <li class="wf-loop">
+        <p class="wf-loop-label"><RepeatIcon /> Repeat for each lane</p>
+        <ol class="dg-chain">
+          <li class="wf-loop">
+            <p class="wf-loop-label"><RepeatIcon /> Repeat every 50 cm to the lane’s end</p>
+            <ol class="dg-chain">
+              <li class="dg-node">Drive the next 50 cm<span>Arduino motor control</span></li>
+              <li class="dg-node">Save frames at 5 fps<span>With odometry for each frame</span></li>
+              <li class="dg-node">Steer back onto the lane line</li>
+            </ol>
+          </li>
+          <li class="dg-node">Turn into the next lane<span>Drive it in the opposite direction</span></li>
+        </ol>
+      </li>
+    </ol>
+  </section>
+
+  <div class="wf-handoff dg-arrow" aria-hidden="true"><span class="dg-label">Saved survey</span></div>
+
+  <section class="wf-phase" aria-labelledby="wf-after">
+    <div class="wf-head">
+      <span class="wf-num" aria-hidden="true">2</span>
+      <p id="wf-after">After the drive<span>Batch analysis of the saved survey</span></p>
+    </div>
+    <ol class="dg-chain">
+      {analysis.map(([title, detail]) => <li class="dg-node">{title}<span>{detail}</span></li>)}
+      <li class="dg-node is-accent">Save the results<span>Counts, density, item list and map</span></li>
+    </ol>
+  </section>
+</div>
+
+<style>
+  .wf { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); align-items: start; }
+  .wf-head { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; margin-bottom: 20px; }
+  .wf-head p { margin: 0; color: var(--foreground); font-size: 15px; font-weight: 500; line-height: 22px; }
+  .wf-head p span { display: block; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.4; }
+  .wf-num { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 600; }
+  .wf-loop { padding: 10px 12px 12px; border: 1.5px dashed var(--dg-accent-edge); border-radius: 12px; }
+  .wf-loop .wf-loop { padding: 10px; border-radius: 10px; }
+  .wf-loop .dg-chain { --gap: 18px; }
+  .wf-loop-label { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; color: var(--accent); font-size: 12.5px; font-weight: 500; line-height: 1.3; }
+  .wf-handoff { align-self: center; margin: 0 14px; }
+  .wf-handoff :global(.dg-label) { width: 48px; white-space: normal; }
+
+  @media (max-width: 639px) {
+    .wf { grid-template-columns: minmax(0, 1fr); }
+    .wf-handoff { flex-direction: column; justify-self: center; height: 64px; margin: 8px 0 20px; background-size: 1.5px 100%; }
+    .wf-handoff::after { border-width: 7px 4.5px 0; border-color: var(--dg-line) transparent transparent; }
+    .wf-handoff :global(.dg-label) { bottom: auto; top: 50%; left: calc(50% + 10px); width: auto; translate: 0 -50%; text-align: left; white-space: nowrap; }
+  }
+</style>

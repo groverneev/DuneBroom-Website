@@ -1,35 +1,19 @@
 ---
-import SurveyWorkflow from '../assets/diagrams/survey-workflow.svg';
-import SurveyCoverage from '../assets/diagrams/survey-coverage.svg';
-import SurveyCameraLayout from '../assets/diagrams/survey-camera-layout.svg';
-import OnboardArchitecture from '../assets/diagrams/onboard-architecture.svg';
+import SurveyWorkflow from './diagrams/SurveyWorkflow.astro';
+import SurveyCoverage from './diagrams/SurveyCoverage.astro';
+import CameraLayout from './diagrams/CameraLayout.astro';
+import OnboardArchitecture from './diagrams/OnboardArchitecture.astro';
 const diagrams = {
-  workflow: {
-    Svg: SurveyWorkflow,
-    title: 'Survey workflow: drive and record first, then analyze the saved survey',
-    alt: 'Flowchart: load calibration and plan serpentine lanes. For each lane, drive 50 cm segments, saving frames at 5 fps with odometry and steering back onto the lane line, then turn into the next lane in the opposite direction. After the drive, measure ground shift between frames, detect debris, count detections in the new-ground strip and lane band, calculate density, and save counts, density, an item list and a map.',
-  },
-  coverage: {
-    Svg: SurveyCoverage,
-    title: 'Serpentine survey lanes over a 3 m × 3 m plot, and how new-ground strips stop an item from being counted twice',
-    alt: 'Left: ten serpentine lanes across a 3 m by 3 m plot, each driven in the opposite direction to the last, with neighboring lanes overlapping by 20%. Right: three overlapping images about 20 cm long along the track; only the new-ground part of each is counted, so an item at 18 cm that appears in all three images is counted once.',
-  },
-  layout: {
-    Svg: SurveyCameraLayout,
-    title: 'Side view: the camera images the ground before the tracks reach it',
-    alt: 'Side view of the rover. A downward-facing camera on a mast and boom sits at a fixed height of 27 cm ahead of the tracked chassis, which carries the motor driver, Arduino and Raspberry Pi 5.',
-  },
-  architecture: {
-    Svg: OnboardArchitecture,
-    title: 'Onboard computing architecture',
-    alt: 'Block diagram: a USB camera feeds the Raspberry Pi 5, which plans lanes and captures frames with odometry during the drive, then afterwards runs ground-shift measurement, debris detection with an open-vocabulary model, duplicate removal, and density calculation, and writes survey results. The Pi sends motor commands over USB serial to an Arduino, which drives the track motors through an I2C motor driver and reads their encoders. The Pi runs on a UPS HAT battery and the motors on their own 11.1 V pack.',
-  },
+  workflow: { Diagram: SurveyWorkflow, title: 'Survey workflow: drive and record first, then analyze the saved survey' },
+  coverage: { Diagram: SurveyCoverage, title: 'Serpentine survey lanes, and how new-ground strips stop an item from being counted twice' },
+  layout: { Diagram: CameraLayout, title: 'Side view: the camera images the ground before the tracks reach it' },
+  architecture: { Diagram: OnboardArchitecture, title: 'Onboard computing architecture' },
 } as const;
 interface Props { kind: keyof typeof diagrams }
 const { kind } = Astro.props;
-const { Svg, title, alt } = diagrams[kind];
+const { Diagram, title } = diagrams[kind];
 ---
 <figure class="diagram" aria-labelledby={`${kind}-caption`}>
-  <Svg role="img" aria-label={alt} class="block w-full h-auto rounded-md" />
+  <Diagram />
   <figcaption id={`${kind}-caption`}>{title}</figcaption>
 </figure>
