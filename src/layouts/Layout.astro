@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import robot from '../assets/robot-new.jpg';
@@ -56,5 +57,6 @@ const jsonLd = {
     <Navbar />
     <slot />
     <Footer />
+    <Analytics />
   </body>
 </html>
