@@ -1,0 +1,12 @@
+# DuneBroom
+
+> DuneBroom is a low-cost rover (under $350) that uses a downward-facing camera and onboard AI vision to measure shoreline trash density in items per square meter, counting debris as small as 5 mm. It was built by student inventor Neev Grover, alongside a school outreach program that has reached 450+ students across five schools in India.
+
+## Pages
+
+- [Home](https://dunebroom.com/): Overview of the rover and why measuring beach trash density matters.
+- [How a survey works](https://dunebroom.com/system-logic/): Calibrated downward camera, serpentine lanes, image-based ground tracking, and lane logic that counts every item exactly once.
+- [Technical architecture](https://dunebroom.com/technical-architecture/): Tracked rover, forward camera boom, Raspberry Pi 5 for capture and analysis, and an Arduino for motor control and safety.
+- [Outreach & impact](https://dunebroom.com/outreach/): Environmental literacy workshops, a children's book, and news coverage.
+- [About Neev Grover](https://dunebroom.com/about_me/): The student inventor behind DuneBroom.
+- [Contact](https://dunebroom.com/contact/): Questions, collaboration, school outreach, or press.
