@@ -27,7 +27,7 @@ An Arduino Uno runs the motor-control firmware. It drives the left and right tra
 
 ### Sensors and power
 
-A BNO055 gyro is being added so turns at lane ends are accurate. Skid turns judged by the encoders alone vary by about ±10%. The motors run on an 11.1 V battery pack. The Pi has its own battery on a UPS HAT, which lasts about two hours. The survey stops and saves before either battery runs low.
+An LSM9DS1 gyro, mounted on the chassis and read by the Pi, keeps turns at lane ends accurate. Skid turns judged by the encoders alone vary by about ±10%; with the gyro, turns on a hard floor land within 1.5°. The motors run on an 11.1 V battery pack. The Pi has its own battery on a UPS HAT, which lasts about two hours. The survey stops and saves before either battery runs low.
 
 ## Debris detection model
 
