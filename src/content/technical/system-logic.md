@@ -23,7 +23,7 @@ The Raspberry Pi 5 saves photos from the downward-facing camera at 5 frames per 
 
 ## Detection
 
-After the drive, a detector looks for litter in each photo: plastic fragments, bottle caps, wrappers and foam, as opposed to shells, rocks, seaweed and twigs. The first choice is a zero-shot, open-vocabulary model that finds objects from a text description without any training on DuneBroom's images. Several have been compared, and YOLOE leads so far. If none is accurate enough on hand-labeled beach photos, a small custom model will be trained, using the zero-shot model to pre-label its training images. The target is items down to 5 mm across.
+After the drive, a detector looks for litter in each photo: plastic fragments, bottle caps, wrappers and foam, as opposed to shells, rocks, seaweed and twigs. The detector is a small YOLO11 model trained for this project on public litter and beach photos. It replaced zero-shot models, which find objects from a text description but were too slow on the Pi and missed thin plastic. Natural objects are the main weakness: the model still mistakes some shells and pebbles for trash. The next step is to test it on hand-labeled photos from the rover's own camera on a beach. The target is items down to 5 mm across.
 
 ## Counting each item once
 

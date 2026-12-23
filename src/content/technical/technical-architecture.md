@@ -35,13 +35,17 @@ An LSM9DS1 gyro, mounted on the chassis and read by the Pi, keeps turns at lane 
 
 Simple rule-based image processing can't reliably tell varied litter apart from shells, rocks and seaweed. An object detection model can.
 
-### Zero-shot first
+### Zero-shot models came first
 
-DuneBroom first tries zero-shot, open-vocabulary detectors. These models find objects from a text prompt such as "bottle cap" or "plastic wrapper" without being trained on DuneBroom's images. Eight have been compared on the Pi so far, including OWLv2, YOLO-World, Grounding DINO and YOLOE. YOLOE gives the cleanest results. Thin black plastic still fools every model, and SAM 3 is still to be tested.
+DuneBroom first tried zero-shot, open-vocabulary detectors. These models find objects from a text prompt such as "bottle cap" or "plastic wrapper" without any extra training. Several were compared, including OWLv2, YOLO-World, Grounding DINO, SAM 3 and YOLOE. YOLOE gave the cleanest results, but it needed 4 to 15 seconds per photo on the Pi and struggled with thin plastic.
 
-### Training only if needed
+### A small trained model
 
-The detector is measured on a small hand-labeled set of photos from DuneBroom's own camera on real beaches. If zero-shot models fall short of the design criteria, a small model will be trained on those images, with the zero-shot model pre-labeling them to save time. Training would happen off the rover; only the finished model would run on it.
+DuneBroom now uses its own small YOLO11 models, trained off the rover on public photo sets: [TACO](https://arxiv.org/abs/2003.06975) (close-up litter) and [BePLi v2](https://doi.org/10.17882/96963) (plastic on beaches, from JAMSTEC). On 150 TACO photos kept out of training, the best of them scores an F1 of 0.56, against 0.42 for YOLOE. The model currently on the Pi takes about a quarter of a second per photo.
+
+On simulated surveys, the trained models find about 90% of the litter. Most of their mistakes are natural objects counted as trash. In a test with shells pasted onto beach photos, they took 39–51% of the shells for trash. A training set that includes shells as "not trash" has been built to bring that down.
+
+None of these numbers come from a real beach survey yet. Labeled photos from the rover's own camera on sand will decide which model is used and will be added to its training.
 
 ### Keeping evaluation honest
 
@@ -50,5 +54,5 @@ Photos are grouped by capture session. Every image used to test the design crite
 ## Software stack
 
 - **Rover:** Python, OpenCV, NumPy and pySerial
-- **Detection:** PyTorch and Ultralytics (YOLOE), plus Hugging Face Transformers for model comparisons
+- **Detection:** PyTorch and Ultralytics (YOLO11), plus Hugging Face Transformers for the zero-shot comparisons
 - **Firmware:** Arduino C++, built and flashed from the Pi with arduino-cli
