@@ -1,6 +1,6 @@
 ---
 title: "How a survey works"
-description: "How DuneBroom surveys a beach plot: a calibrated downward camera, serpentine lanes, image-based ground tracking, and lane logic that counts every item exactly once to report trash density in items/m²."
+description: "How DuneBroom surveys a beach plot: a calibrated downward camera, serpentine lanes, and an analysis that places every detection on a map of the plot so each item is counted once, to report trash density in items/m²."
 ---
 
 DuneBroom doesn't pick trash up. It drives a plot of sand in back-and-forth lanes, photographs the ground ahead of its tracks, and reports how many pieces of debris are there per square meter. It needs no internet connection and nobody has to count items by hand.
@@ -27,17 +27,21 @@ After the drive, a detector looks for litter in each photo: plastic fragments, b
 
 ## Counting each item once
 
-Consecutive images overlap, and neighboring lanes share an edge. At 5 frames per second an item stays in view for about four frames. A naive count would record the same bottle cap several times. DuneBroom prevents this in two steps:
+Consecutive photos overlap, and neighboring lanes share an edge. At 5 frames per second an item stays in view for about four frames, so a naive count would record the same bottle cap several times. DuneBroom avoids this by working out where on the plot each detection is.
 
-### Measuring ground shift
+### Picking photos
 
-Each image is compared with the one before it to measure how far the ground slid and rotated between frames. This uses Fourier-Mellin registration and phase correlation, so it comes from the images alone and doesn't depend on track slip. On simulated sand it is accurate to about 0.1 mm per frame pair.
+Not every photo is analyzed. Along each lane, the software picks just enough photos to see all the ground, choosing the sharpest one near each spot. Neighboring picks overlap by at least 8 cm, so any item up to that size is whole in at least one of them. Photos taken during turns are skipped.
 
-### New-ground strips and lane bands
+### Placing detections on the plot
 
-Only detections centered in the strip of ground that is new in this frame, and inside the current lane's band, are counted. An item that shows up in several overlapping images is counted once, in the first image where it appears.
+Each detection is converted from pixels to a position on the plot, using the camera calibration and the rover's position when the photo was taken. That position comes from the wheel encoders and the gyro. The photos can also supply it: comparing one with the next shows how far the ground slid and rotated between them, using Fourier-Mellin registration and phase correlation. This helps when the tracks slip on sand or the gyro isn't available.
 
-Each counted item is logged with its size, type and position, and each new strip is added to the running total of surveyed area.
+### Merging repeat sightings
+
+Detections from different photos that land on the same spot, within 3 cm, are joined into one item. Where two lanes saw the same ground, that ground belongs to only one of them, so an item there isn't counted twice. The same rule applies to the surveyed area, which includes only ground the photos actually covered.
+
+Each counted item is logged with its position, size and detection score. In simulated surveys with perfect detections, the count comes within 1–2% of the true number. This hasn't been measured on a real beach yet.
 
 ## Results
 

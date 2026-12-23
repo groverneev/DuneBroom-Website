@@ -18,15 +18,16 @@ const debris = [
   [243.5, 659.5], [185, 668.5], [418.5, 692], [525, 711.5], [411.5, 728.5], [432, 728.5], [261.5, 742],
 ].map(([x, y]) => [f(x0 + ((x - 107.5) / 497) * P), f(y0 + ((y - 297.5) / 472) * P)]);
 
-// Panel b: three images 20 cm long, each starting 8 cm after the last.
-const cm = (v: number) => f(100 + v * (280 / 36));
-const images = [
-  { seen: [0, 0], fresh: [0, 20] },
-  { seen: [8, 20], fresh: [20, 28] },
-  { seen: [16, 28], fresh: [28, 36] },
-].map((img, i) => ({ ...img, top: 56 + i * 80 }));
-const ticks = [0, 8, 16, 20, 28, 36];
-const item = cm(18);
+// Panel b: three picked photos, each 21 cm long along the track, starting 12 cm apart.
+const cm = (v: number) => f(100 + v * (280 / 45));
+const photos = [
+  [[0, 12, 1], [12, 21, 2]],
+  [[12, 21, 2], [21, 24, 1], [24, 33, 2]],
+  [[24, 33, 2], [33, 45, 1]],
+].map((parts, i) => ({ parts, start: parts[0][0], end: parts[parts.length - 1][1], top: 42 + i * 62 }));
+const mapTop = 236;
+const ticks = [0, 12, 21, 33, 45];
+const itemCm = 16, item = cm(itemCm);
 ---
 <div class="cv">
   <section class="cv-panel" aria-labelledby="cv-a">
@@ -55,42 +56,40 @@ const item = cm(18);
   </section>
 
   <section class="cv-panel" aria-labelledby="cv-b">
-    <p class="cv-title" id="cv-b"><span class="cv-tag">b</span>Counting only new ground<span class="cv-sub">Three consecutive images along a lane</span></p>
-    <svg class="dg-svg" viewBox="0 0 400 392" role="img" aria-label="Three overlapping images about 20 cm long along the track, starting at 0, 8 and 16 cm. Only the new-ground part of each image is counted, so an item at 18 cm that appears in all three images is counted once, in image 1.">
+    <p class="cv-title" id="cv-b"><span class="cv-tag">b</span>Merging repeat sightings<span class="cv-sub">Three photos picked along a lane</span></p>
+    <svg class="dg-svg" viewBox="0 0 400 392" role="img" aria-label="Three overlapping photos, each 21 cm long along the track, starting at 0, 12 and 24 cm. An item at 16 cm appears in photos 1 and 2. Both sightings land on the same spot of the plot map, so the item is counted once.">
       <defs>
-        {images.map((img, i) => <clipPath id={`cv-clip-${i}`}><rect x={cm(img.seen[0] || img.fresh[0])} y={img.top} width={f(cm(img.fresh[1]) - cm(img.seen[0] || img.fresh[0]))} height="44" rx="5" /></clipPath>)}
+        {photos.map((p, i) => <clipPath id={`cv-clip-${i}`}><rect x={cm(p.start)} y={p.top} width={f(cm(p.end) - cm(p.start))} height="40" rx="5" /></clipPath>)}
       </defs>
-      <path d={`M${item} 38V300`} class="item-line" />
-      <text x={item} y="27" text-anchor="middle" class="note">Item at 18 cm</text>
-      {images.map((img, i) => {
-        const start = cm(img.seen[0] || img.fresh[0]);
-        const end = cm(img.fresh[1]);
-        return (
-          <g>
-            <text x="0" y={img.top + 27} class="label">Image {i + 1}</text>
-            <g clip-path={`url(#cv-clip-${i})`}>
-              {img.seen[1] > img.seen[0] && <rect x={cm(img.seen[0])} y={img.top} width={f(cm(img.seen[1]) - cm(img.seen[0]))} height="44" class="seen" />}
-              <rect x={cm(img.fresh[0])} y={img.top} width={f(cm(img.fresh[1]) - cm(img.fresh[0]))} height="44" class="fresh" />
-            </g>
-            {img.seen[1] > img.seen[0] && <path d={`M${cm(img.fresh[0])} ${img.top}v44`} class="split" />}
-            <rect x={start} y={img.top} width={f(end - start)} height="44" rx="5" class="frame" />
-            <circle cx={item} cy={img.top + 22} r="6" class={i === 0 ? 'debris hit' : 'debris ghost'} />
-          </g>
-        );
-      })}
-      <text x={f(cm(20) + 12)} y={images[0].top + 27} class="small strong">Counted here, once</text>
-      <path d={`M${cm(0)} 300H${cm(36)}`} class="axis" />
-      {ticks.map((t) => (
+      <text x={item} y="24" text-anchor="middle" class="note">Item at {itemCm} cm</text>
+      {photos.map((p, i) => (
         <g>
-          <path d={`M${cm(t)} 295v10`} class="axis" />
-          <text x={cm(t)} y="324" text-anchor="middle" class="small num">{t}</text>
+          <text x="0" y={p.top + 25} class="label">Photo {i + 1}</text>
+          <g clip-path={`url(#cv-clip-${i})`}>
+            {p.parts.map(([a, b, n]) => <rect x={cm(a)} y={p.top} width={f(cm(b) - cm(a))} height="40" class={n === 1 ? 'once' : 'twice'} />)}
+          </g>
+          <rect x={cm(p.start)} y={p.top} width={f(cm(p.end) - cm(p.start))} height="40" rx="5" class="frame" />
         </g>
       ))}
-      <text x={cm(18)} y="356" text-anchor="middle" class="label">Position along track (cm)</text>
+      <rect x={cm(0)} y={mapTop} width={f(cm(45) - cm(0))} height="40" class="sand" />
+      <rect x={cm(0)} y={mapTop} width={f(cm(45) - cm(0))} height="40" class="frame" />
+      <text x="0" y={mapTop + 25} class="label">Plot map</text>
+      <path d={`M${item} 32V${mapTop + 20}`} class="item-line" />
+      {photos.filter((p) => p.start <= itemCm && itemCm <= p.end).map((p) => <circle cx={item} cy={p.top + 20} r="6" class="debris hit" />)}
+      <circle cx={item} cy={mapTop + 20} r="6" class="debris hit" />
+      <text x={f(item + 14)} y={mapTop + 25} class="small strong">Counted once</text>
+      <path d={`M${cm(0)} 304H${cm(45)}`} class="axis" />
+      {ticks.map((t) => (
+        <g>
+          <path d={`M${cm(t)} 299v10`} class="axis" />
+          <text x={cm(t)} y="328" text-anchor="middle" class="small num">{t}</text>
+        </g>
+      ))}
+      <text x={cm(22.5)} y="360" text-anchor="middle" class="label">Position along track (cm)</text>
     </svg>
     <ul class="cv-legend">
-      <li><span class="sw sw-fresh"></span>New ground (counted)</li>
-      <li><span class="sw sw-seen"></span>Already seen (ignored)</li>
+      <li><span class="sw sw-once"></span>Ground in one photo</li>
+      <li><span class="sw sw-twice"></span>Ground in two photos</li>
     </ul>
   </section>
 </div>
@@ -107,8 +106,8 @@ const item = cm(18);
   .cv-legend svg[viewBox='0 0 12 12'] { width: 12px; }
   .sw { width: 18px; height: 12px; border-radius: 3px; }
   .sw-band { background: color-mix(in srgb, var(--accent) 16%, var(--dg-sand)); }
-  .sw-fresh { background: var(--dg-accent-fill); border: 1px solid var(--dg-accent-edge); }
-  .sw-seen { background: var(--dg-seen); border: 1px solid var(--dg-edge); }
+  .sw-twice { background: var(--dg-accent-fill); border: 1px solid var(--dg-accent-edge); }
+  .sw-once { background: var(--dg-seen); border: 1px solid var(--dg-edge); }
 
   .sand { fill: var(--dg-sand); }
   .band { fill: var(--accent); fill-opacity: 0.09; }
@@ -117,7 +116,6 @@ const item = cm(18);
   .chev { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .debris { fill: var(--dg-debris); }
   .debris.hit { stroke: var(--card-bg); stroke-width: 2; }
-  .debris.ghost { fill-opacity: 0.4; }
   .ink { fill: var(--foreground); }
   .dim { fill: none; stroke: var(--muted); stroke-width: 1.2; }
   .label { fill: var(--foreground); font-size: 14px; font-weight: 500; }
@@ -126,9 +124,8 @@ const item = cm(18);
   .num { font-variant-numeric: tabular-nums; }
   .note { fill: var(--dg-debris); font-size: 13px; font-weight: 600; }
   .item-line { stroke: var(--dg-debris); stroke-width: 1.2; stroke-dasharray: 4 3; }
-  .seen { fill: var(--dg-seen); }
-  .fresh { fill: var(--dg-accent-fill); }
-  .split { stroke: var(--dg-line); stroke-width: 1; }
+  .once { fill: var(--dg-seen); }
+  .twice { fill: var(--dg-accent-fill); }
   .frame { fill: none; stroke: var(--dg-line); stroke-width: 1.2; }
   .axis { fill: none; stroke: var(--foreground); stroke-width: 1.2; }
 

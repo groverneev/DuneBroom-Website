@@ -19,7 +19,7 @@ A PVC mast rises from the front of the chassis, and a boom reaches forward from 
 
 ### Raspberry Pi 5
 
-The Raspberry Pi 5 is the rover's main computer. During a survey it plans the lanes, sends drive commands to the Arduino over USB serial, and saves locked-exposure photos with odometry. Afterwards it runs ground-shift measurement, debris detection, duplicate removal and the density calculation on the saved survey. An active cooler keeps it from throttling under full load. If detection proves too slow on the Pi, the same code can run that step on a laptop.
+The Raspberry Pi 5 is the rover's main computer. During a survey it plans the lanes, sends drive commands to the Arduino over USB serial, and saves locked-exposure photos with odometry. Afterwards it picks the photos to analyze, detects debris, merges repeat sightings of the same item and calculates the density. An active cooler keeps it from throttling under full load. If detection proves too slow on the Pi, the same code can run that step on a laptop.
 
 ### Arduino
 

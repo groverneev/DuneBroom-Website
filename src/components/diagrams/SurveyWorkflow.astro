@@ -1,9 +1,10 @@
 ---
 import RepeatIcon from './RepeatIcon.astro';
 const analysis = [
-  ['Measure ground shift between frames', 'Fourier-Mellin + phase correlation'],
-  ['Detect debris in each frame', 'Small YOLO11 model trained on litter'],
-  ['Count detections in the new-ground strip', 'Inside the lane band; strip added to area'],
+  ['Pick the photos to analyze', 'Sharpest near each spot, overlapping'],
+  ['Detect debris in each photo', 'Small YOLO11 model trained on litter'],
+  ['Place each detection on the plot', 'Camera calibration + rover position'],
+  ['Merge sightings of the same item', 'Within a lane and between lanes'],
   ['Calculate density', 'Unique items ÷ surveyed area (items/m²)'],
 ];
 ---

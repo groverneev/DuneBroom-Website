@@ -5,7 +5,7 @@ import CameraLayout from './diagrams/CameraLayout.astro';
 import OnboardArchitecture from './diagrams/OnboardArchitecture.astro';
 const diagrams = {
   workflow: { Diagram: SurveyWorkflow, title: 'Survey workflow: drive and record first, then analyze the saved survey' },
-  coverage: { Diagram: SurveyCoverage, title: 'Serpentine survey lanes, and how new-ground strips stop an item from being counted twice' },
+  coverage: { Diagram: SurveyCoverage, title: 'Serpentine survey lanes, and how an item seen in two photos is counted once' },
   layout: { Diagram: CameraLayout, title: 'Side view: the camera images the ground before the tracks reach it' },
   architecture: { Diagram: OnboardArchitecture, title: 'Onboard computing architecture' },
 } as const;
